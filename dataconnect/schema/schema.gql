@@ -1,0 +1,44 @@
+type User @table {
+  username: String!
+  displayName: String!
+  email: String!
+  createdAt: Timestamp!
+  profilePictureUrl: String
+  status: String
+}
+
+type Conversation @table {
+  type: String!
+  createdAt: Timestamp!
+  name: String
+  description: String
+  lastMessageTimestamp: Timestamp
+}
+
+type Message @table {
+  content: String!
+  timestamp: Timestamp!
+  sender: User
+  conversation: Conversation
+  imageUrl: String
+}
+
+type MessageReadBy @table(key: ["message", "reader"]) {
+  message: Message!
+  reader: User!
+}
+
+type ConversationParticipant @table(key: ["user", "conversation"]) {
+  user: User!
+  conversation: Conversation!
+  joinedAt: Timestamp!
+  isAdmin: Boolean
+}
+
+type Friendship @table(key: ["initiator", "recipient"]) {
+  initiator: User!
+  recipient: User!
+  status: String!
+  createdAt: Timestamp!
+  acceptedAt: Timestamp
+}
